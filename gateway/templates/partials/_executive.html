@@ -1,0 +1,57 @@
+<!-- ======================= Executive insights ======================= -->
+<section class="tv-section" data-section="kpis">
+  <div class="tv-section-header">
+    <div><h2 class="h4 mb-0">Workforce KPIs</h2><p class="text-muted small mb-0" id="kpiSnapshot">Pseudonymized, aggregated data. Groups smaller than 5 are suppressed.</p></div>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="kpis"><i class="bi bi-arrow-clockwise"></i></button>
+  </div>
+  <div class="row g-3 mb-3" id="kpiCards"></div>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="card"><div class="card-header">Headcount by department</div><div class="card-body p-0" id="kpiHeadcount"></div></div></div>
+    <div class="col-lg-6"><div class="card"><div class="card-header">Labor cost &amp; productivity by department</div><div class="card-body p-0" id="kpiDept"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="forecast">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Workforce Forecast</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="forecast"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="card mb-3"><div class="card-body"><canvas id="forecastChart" height="110"></canvas>
+    <div class="small text-muted mt-2" id="forecastMeta"></div></div></div>
+  <div class="card"><div class="card-body p-0" id="forecastTable"></div></div>
+</section>
+
+<section class="tv-section" data-section="attrition">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Attrition Risk</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="attrition"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">Model</div><div class="card-body" id="attritionModel"></div></div></div>
+    <div class="col-lg-8"><div class="card"><div class="card-header">Predictions (pseudonymized)</div>
+      <div class="card-body p-0" id="attritionTable"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="scenarios">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Scenario Simulator</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="scenarios"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">What-if scenario</div>
+      <form class="card-body" id="scenarioForm">
+        <div class="mb-2"><label class="form-label">Name</label><input class="form-control" name="name" value="Q1 plan" required></div>
+        <div class="mb-2"><label class="form-label">Type</label>
+          <select class="form-select" name="type" id="scenarioType">
+            <option value="hiring">Hiring</option><option value="restructuring">Restructuring</option>
+            <option value="compensation">Compensation change</option><option value="attrition">Attrition change</option>
+          </select></div>
+        <div id="scenarioParams"></div>
+        <details class="mb-3"><summary class="small text-muted">Baseline overrides (optional)</summary>
+          <div class="row g-2 mt-1">
+            <div class="col-6"><input class="form-control form-control-sm" type="number" min="0" name="p_baseline_headcount" placeholder="Headcount"></div>
+            <div class="col-6"><input class="form-control form-control-sm" type="number" min="0" name="p_baseline_avg_salary" placeholder="Avg salary"></div>
+          </div></details>
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-calculator"></i> Simulate</button>
+      </form></div></div>
+    <div class="col-lg-8">
+      <div class="card mb-3"><div class="card-header">Projected impact</div><div class="card-body" id="scenarioResult"><div class="text-muted">Run a scenario to see results.</div></div></div>
+      <div class="card"><div class="card-header">Previous scenarios</div><div class="card-body p-0" id="scenarioHistory"></div></div>
+    </div>
+  </div>
+</section>

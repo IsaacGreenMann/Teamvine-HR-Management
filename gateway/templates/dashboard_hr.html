@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}HR Dashboard · Teamvine{% endblock %}
+{% block default_section %}employees{% endblock %}
+{% block content %}
+{% include "partials/_hr.html" %}
+{% include "partials/_manager.html" %}
+{% include "partials/_employee.html" %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

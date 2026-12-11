@@ -1,0 +1,204 @@
+<!-- ======================= HR administration ======================= -->
+<section class="tv-section" data-section="employees">
+  <div class="tv-section-header">
+    <h2 class="h4 mb-0">Employees</h2>
+    <div class="d-flex gap-2">
+      <form class="d-flex" id="empSearchForm"><input class="form-control form-control-sm" name="q" placeholder="Search name or email…"></form>
+      <select class="form-select form-select-sm w-auto" id="empStatusFilter">
+        <option value="">All statuses</option><option value="active" selected>Active</option>
+        <option value="on_leave">On leave</option><option value="terminated">Terminated</option>
+      </select>
+      <button class="btn btn-sm btn-primary" data-action="new-employee"><i class="bi bi-person-plus"></i> Add</button>
+    </div>
+  </div>
+  <div class="card"><div class="card-body p-0" id="employeeTable"></div></div>
+  <p class="small text-muted mt-2"><i class="bi bi-shield-lock"></i> National IDs and salaries are encrypted at rest; access is audited.</p>
+</section>
+
+<!-- Employee create/edit modal -->
+<div class="modal fade" id="employeeModal" tabindex="-1">
+  <div class="modal-dialog modal-lg"><form class="modal-content" id="employeeForm">
+    <div class="modal-header"><h5 class="modal-title" id="employeeModalTitle">Add employee</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <input type="hidden" name="id">
+      <div class="row g-2">
+        <div class="col-md-6"><label class="form-label">First name *</label><input class="form-control" name="first_name" required></div>
+        <div class="col-md-6"><label class="form-label">Last name *</label><input class="form-control" name="last_name" required></div>
+        <div class="col-md-6"><label class="form-label">Email *</label><input class="form-control" type="email" name="email" required></div>
+        <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone"></div>
+        <div class="col-md-4"><label class="form-label">Date of birth</label><input class="form-control" type="date" name="date_of_birth"></div>
+        <div class="col-md-4"><label class="form-label">Hire date</label><input class="form-control" type="date" name="hire_date"></div>
+        <div class="col-md-4"><label class="form-label">Employment type</label>
+          <select class="form-select" name="employment_type"><option value="full_time">Full time</option><option value="part_time">Part time</option><option value="contract">Contract</option></select></div>
+        <div class="col-md-4"><label class="form-label">Department</label><select class="form-select" name="department_id" data-int></select></div>
+        <div class="col-md-4"><label class="form-label">Position</label><select class="form-select" name="position_id" data-int></select></div>
+        <div class="col-md-4"><label class="form-label">Manager</label><select class="form-select" name="manager_id" data-int></select></div>
+        <div class="col-md-6"><label class="form-label">National ID</label><input class="form-control" name="national_id" placeholder="stored encrypted"></div>
+        <div class="col-md-6 tv-create-only"><label class="form-label">Annual salary</label><input class="form-control" type="number" step="0.01" min="0" name="salary" placeholder="stored encrypted"></div>
+        <div class="col-md-6 tv-edit-only"><label class="form-label">Status</label>
+          <select class="form-select" name="status"><option value="active">Active</option><option value="on_leave">On leave</option></select></div>
+        <div class="col-12"><label class="form-label">Address</label><input class="form-control" name="address"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+      <button class="btn btn-primary" type="submit">Save</button></div>
+  </form></div>
+</div>
+
+<section class="tv-section" data-section="org">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Departments &amp; Positions</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="org"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="card"><div class="card-header d-flex justify-content-between align-items-center">Departments</div>
+      <form class="card-body border-bottom d-flex gap-2" id="deptForm">
+        <input class="form-control form-control-sm" name="name" placeholder="New department name" required>
+        <button class="btn btn-sm btn-primary text-nowrap" type="submit">Add</button></form>
+      <div class="card-body p-0" id="deptTable"></div></div></div>
+    <div class="col-lg-6"><div class="card"><div class="card-header">Positions</div>
+      <form class="card-body border-bottom row g-2" id="positionForm">
+        <div class="col-md-4"><input class="form-control form-control-sm" name="title" placeholder="Title" required></div>
+        <div class="col-md-3"><select class="form-select form-select-sm" name="department_id" data-int></select></div>
+        <div class="col-md-2"><input class="form-control form-control-sm" name="level" placeholder="Level"></div>
+        <div class="col-md-2"><input class="form-control form-control-sm" type="number" min="1" name="headcount_budget" placeholder="HC" value="1"></div>
+        <div class="col-md-1"><button class="btn btn-sm btn-primary w-100" type="submit">+</button></div></form>
+      <div class="card-body p-0" id="positionTable"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="recruitment">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Recruitment</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="recruitment"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <ul class="nav nav-tabs mb-3" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#recReqs" type="button">Requisitions</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#recCands" type="button">Candidates</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#recApps" type="button">Applications</button></li>
+  </ul>
+  <div class="tab-content">
+    <div class="tab-pane fade show active" id="recReqs">
+      <div class="row g-3">
+        <div class="col-lg-4"><div class="card"><div class="card-header">Open a requisition</div>
+          <form class="card-body" id="reqForm">
+            <div class="mb-2"><label class="form-label">Title</label><input class="form-control" name="title" required></div>
+            <div class="mb-2"><label class="form-label">Department</label><select class="form-select" name="department_id" data-int></select></div>
+            <div class="mb-2"><label class="form-label">Required skills (comma separated)</label><input class="form-control" name="required_skills" placeholder="python, sql, docker"></div>
+            <div class="row g-2 mb-3">
+              <div class="col"><label class="form-label">Min. years</label><input class="form-control" type="number" min="0" name="min_experience_years" value="2"></div>
+              <div class="col"><label class="form-label">Status</label><select class="form-select" name="status"><option value="open">Open</option><option value="draft">Draft</option></select></div>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Create</button>
+          </form></div></div>
+        <div class="col-lg-8"><div class="card"><div class="card-body p-0" id="reqTable"></div></div></div>
+      </div>
+    </div>
+    <div class="tab-pane fade" id="recCands">
+      <div class="row g-3">
+        <div class="col-lg-4"><div class="card"><div class="card-header">Add candidate</div>
+          <form class="card-body" id="candForm">
+            <div class="row g-2 mb-2">
+              <div class="col"><input class="form-control" name="first_name" placeholder="First name" required></div>
+              <div class="col"><input class="form-control" name="last_name" placeholder="Last name" required></div>
+            </div>
+            <div class="mb-2"><input class="form-control" type="email" name="email" placeholder="Email" required></div>
+            <div class="mb-2"><input class="form-control" name="skills" placeholder="Skills (comma separated)"></div>
+            <div class="mb-2"><input class="form-control" type="number" min="0" name="experience_years" placeholder="Years of experience"></div>
+            <div class="mb-2"><textarea class="form-control" name="cv_text" rows="3" placeholder="Paste CV text"></textarea></div>
+            <div class="mb-3"><label class="form-label">Apply to requisition</label><select class="form-select" name="requisition_id" data-int></select></div>
+            <button class="btn btn-primary w-100" type="submit">Add candidate</button>
+          </form></div></div>
+        <div class="col-lg-8"><div class="card"><div class="card-body p-0" id="candTable"></div></div>
+          <div class="alert alert-info mt-3 d-none" id="screenResult"></div></div>
+      </div>
+    </div>
+    <div class="tab-pane fade" id="recApps">
+      <div class="card"><div class="card-body p-0" id="appTable"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="onboarding">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Onboarding &amp; Offboarding</h2></div>
+  <div class="card mb-3"><div class="card-body d-flex flex-wrap gap-2 align-items-end">
+    <div><label class="form-label">Employee</label><select class="form-select" id="onbEmployee"></select></div>
+    <div><label class="form-label">Checklist</label><select class="form-select" id="onbType"><option value="onboarding">Onboarding</option><option value="offboarding">Offboarding</option></select></div>
+    <button class="btn btn-outline-primary" id="onbLoad"><i class="bi bi-search"></i> Load</button>
+    <button class="btn btn-primary" id="onbCreate"><i class="bi bi-plus"></i> Generate checklist</button>
+  </div></div>
+  <div class="card"><div class="card-body" id="onbTasks"><div class="text-muted">Select an employee.</div></div></div>
+</section>
+
+<section class="tv-section" data-section="payroll">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Payroll</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="payroll"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">Run payroll</div>
+      <form class="card-body" id="payrollForm">
+        <div class="mb-2"><label class="form-label">Period</label><input class="form-control" type="month" name="run_key" required></div>
+        <div class="mb-3"><label class="form-label">Default bonus</label><input class="form-control" type="number" min="0" step="0.01" name="default_bonus" value="0"></div>
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-play-circle"></i> Start run</button>
+        <p class="small text-muted mt-2 mb-0">Runs are idempotent per month and execute in the background.</p>
+      </form></div></div>
+    <div class="col-lg-8"><div class="card"><div class="card-header">Payroll runs</div>
+      <div class="card-body p-0" id="payrollRuns"></div></div></div>
+  </div>
+  <div class="card mt-3 d-none" id="payrollSlipsCard"><div class="card-header" id="payrollSlipsTitle">Payslips</div>
+    <div class="card-body p-0" id="payrollSlips"></div></div>
+</section>
+
+<section class="tv-section" data-section="benefits">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Benefits</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="benefits"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">New benefit</div>
+      <form class="card-body" id="benefitForm">
+        <div class="mb-2"><input class="form-control" name="name" placeholder="Name" required></div>
+        <div class="mb-2"><input class="form-control" name="category" placeholder="Category (health, allowance…)"></div>
+        <div class="mb-2"><input class="form-control" type="number" step="0.01" min="0" name="monthly_cost" placeholder="Monthly cost"></div>
+        <div class="mb-3"><textarea class="form-control" name="description" rows="2" placeholder="Description"></textarea></div>
+        <button class="btn btn-primary w-100" type="submit">Add benefit</button>
+      </form></div></div>
+    <div class="col-lg-8"><div class="card"><div class="card-body p-0" id="benefitTable"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="training-admin">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Training Management</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="training-admin"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">New program</div>
+      <form class="card-body" id="programForm">
+        <div class="mb-2"><input class="form-control" name="title" placeholder="Title" required></div>
+        <div class="mb-2"><input class="form-control" name="category" placeholder="Category"></div>
+        <div class="mb-2"><input class="form-control" name="provider" placeholder="Provider"></div>
+        <div class="mb-2"><input class="form-control" type="number" min="0" step="0.5" name="duration_hours" placeholder="Duration (hours)"></div>
+        <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="mandatory" id="progMandatory"><label class="form-check-label" for="progMandatory">Mandatory</label></div>
+        <div class="mb-3"><textarea class="form-control" name="description" rows="2" placeholder="Description"></textarea></div>
+        <button class="btn btn-primary w-100" type="submit">Create program</button>
+      </form></div></div>
+    <div class="col-lg-8"><div class="card"><div class="card-header">All enrollments</div>
+      <div class="card-body p-0" id="enrollmentTable"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="ai-review">
+  <div class="tv-section-header"><h2 class="h4 mb-0">AI Recommendations &amp; Surveys</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="ai-review"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="alert alert-light border small"><i class="bi bi-person-check"></i> AI output is advisory only — every recommendation needs a human decision.</div>
+  <div class="card mb-3"><div class="card-header">Pending recommendations</div>
+    <div class="card-body p-0" id="recoTable"></div></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">Create survey</div>
+      <form class="card-body" id="surveyForm">
+        <div class="mb-2"><input class="form-control" name="title" placeholder="Title" required></div>
+        <div class="mb-2"><textarea class="form-control" name="description" rows="2" placeholder="Description"></textarea></div>
+        <div class="mb-2"><label class="form-label small">Questions (one per line; prefix with <code>*</code> for a 1–5 rating)</label>
+          <textarea class="form-control" name="questions" rows="4">*How satisfied are you with your work-life balance?
+*How likely are you to recommend Teamvine as an employer?
+What could we improve?</textarea></div>
+        <div class="mb-3"><select class="form-select" name="status"><option value="active">Publish now</option><option value="draft">Draft</option></select></div>
+        <button class="btn btn-primary w-100" type="submit">Create survey</button>
+      </form></div></div>
+    <div class="col-lg-8"><div class="card"><div class="card-header">Surveys</div>
+      <div class="card-body p-0" id="surveyAdminTable"></div></div></div>
+  </div>
+</section>

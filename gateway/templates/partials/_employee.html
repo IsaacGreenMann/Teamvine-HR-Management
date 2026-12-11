@@ -1,0 +1,139 @@
+<!-- ======================= Employee self-service ======================= -->
+<section class="tv-section" data-section="overview">
+  <div class="tv-section-header">
+    <div>
+      <h2 class="h4 mb-0" id="ovGreeting">Welcome</h2>
+      <p class="text-muted mb-0" id="ovSubtitle">Here is what is happening today.</p>
+    </div>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="overview"><i class="bi bi-arrow-clockwise"></i></button>
+  </div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-6 col-xl-3"><div class="tv-kpi"><div class="tv-kpi-label">Annual leave left</div><div class="tv-kpi-value" id="ovLeave">–</div><i class="bi bi-calendar-check tv-kpi-icon"></i></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="tv-kpi"><div class="tv-kpi-label">Pending requests</div><div class="tv-kpi-value" id="ovPending">–</div><i class="bi bi-hourglass-split tv-kpi-icon"></i></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="tv-kpi"><div class="tv-kpi-label">Latest net pay</div><div class="tv-kpi-value" id="ovNetPay">–</div><i class="bi bi-wallet2 tv-kpi-icon"></i></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="tv-kpi"><div class="tv-kpi-label">Recognitions received</div><div class="tv-kpi-value" id="ovRecog">–</div><i class="bi bi-award tv-kpi-icon"></i></div></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="card h-100"><div class="card-header">Quick actions</div>
+        <div class="card-body d-flex flex-wrap gap-2">
+          <a class="btn btn-primary" href="#leave" data-section-link="leave"><i class="bi bi-calendar-plus"></i> Request leave</a>
+          <a class="btn btn-outline-primary" href="#payslips" data-section-link="payslips"><i class="bi bi-receipt"></i> View payslips</a>
+          <a class="btn btn-outline-primary" href="#training" data-section-link="training"><i class="bi bi-mortarboard"></i> Browse training</a>
+          <a class="btn btn-outline-primary" href="#recognitions" data-section-link="recognitions"><i class="bi bi-award"></i> Recognize a colleague</a>
+          <button class="btn btn-outline-secondary" data-action="open-copilot"><i class="bi bi-robot"></i> Ask Copilot</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card h-100"><div class="card-header">Recent recognitions for you</div>
+        <div class="card-body" id="ovRecogList"><div class="text-muted small">Loading…</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="profile">
+  <div class="tv-section-header"><h2 class="h4 mb-0">My Profile</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="profile"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-7"><div class="card"><div class="card-header">Personal &amp; job information</div>
+      <div class="card-body" id="profileDetails"></div></div></div>
+    <div class="col-lg-5"><div class="card"><div class="card-header">My benefits</div>
+      <div class="card-body p-0" id="profileBenefits"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="leave">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Leave</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="leave"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3 mb-3" id="leaveBalances"></div>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card"><div class="card-header">Request leave</div>
+        <form class="card-body" id="leaveForm">
+          <div class="mb-2"><label class="form-label">Type</label>
+            <select class="form-select" name="leave_type" required>
+              <option value="annual">Annual</option><option value="sick">Sick</option>
+              <option value="personal">Personal</option><option value="maternity">Maternity</option>
+              <option value="paternity">Paternity</option><option value="unpaid">Unpaid</option>
+            </select></div>
+          <div class="row g-2 mb-2">
+            <div class="col"><label class="form-label">From</label><input class="form-control" type="date" name="start_date" required></div>
+            <div class="col"><label class="form-label">To</label><input class="form-control" type="date" name="end_date" required></div>
+          </div>
+          <div class="mb-3"><label class="form-label">Reason</label><textarea class="form-control" name="reason" rows="2" maxlength="500"></textarea></div>
+          <button class="btn btn-primary w-100" type="submit"><i class="bi bi-send"></i> Submit request</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-8"><div class="card"><div class="card-header">My requests</div>
+      <div class="card-body p-0" id="leaveRequests"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="payslips">
+  <div class="tv-section-header"><h2 class="h4 mb-0">My Payslips</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="payslips"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="card"><div class="card-body p-0" id="payslipsTable"></div></div>
+  <p class="small text-muted mt-2"><i class="bi bi-shield-lock"></i> Payslip access is recorded in the audit log.</p>
+</section>
+
+<section class="tv-section" data-section="documents">
+  <div class="tv-section-header"><h2 class="h4 mb-0">My Documents</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="documents"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">Add document record</div>
+      <form class="card-body" id="documentForm">
+        <div class="mb-2"><label class="form-label">Title</label><input class="form-control" name="title" required maxlength="200"></div>
+        <div class="mb-2"><label class="form-label">Type</label>
+          <select class="form-select" name="doc_type">
+            <option value="certificate">Certificate</option><option value="contract">Contract</option>
+            <option value="id">ID document</option><option value="other" selected>Other</option>
+          </select></div>
+        <div class="mb-3"><label class="form-label">File reference</label><input class="form-control" name="file_path" placeholder="e.g. /docs/cert.pdf"></div>
+        <button class="btn btn-primary w-100" type="submit">Save</button>
+      </form></div></div>
+    <div class="col-lg-8"><div class="card"><div class="card-body p-0" id="documentsTable"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="training">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Training</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="training"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-7"><div class="card"><div class="card-header">Training catalog</div>
+      <div class="card-body p-0" id="trainingCatalog"></div></div></div>
+    <div class="col-lg-5"><div class="card"><div class="card-header">My enrollments</div>
+      <div class="card-body p-0" id="trainingMine"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="recognitions">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Recognitions</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="recognitions"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">Recognize a colleague</div>
+      <form class="card-body" id="recognitionForm">
+        <div class="mb-2"><label class="form-label">Colleague</label><select class="form-select" name="receiver_id" required></select></div>
+        <div class="mb-2"><label class="form-label">Category</label>
+          <select class="form-select" name="category">
+            <option value="teamwork">Teamwork</option><option value="innovation">Innovation</option>
+            <option value="leadership">Leadership</option><option value="customer_focus">Customer focus</option>
+            <option value="helpfulness">Helpfulness</option>
+          </select></div>
+        <div class="mb-2"><label class="form-label">Message</label><textarea class="form-control" name="message" rows="3" required maxlength="500"></textarea></div>
+        <div class="mb-3"><label class="form-label">Points</label><input class="form-control" type="number" name="points" min="0" max="100" value="10"></div>
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-award"></i> Send recognition</button>
+      </form></div></div>
+    <div class="col-lg-8"><div class="card"><div class="card-header">Recognition feed</div>
+      <div class="card-body" id="recognitionFeed"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="surveys">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Engagement Surveys</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="surveys"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <p class="text-muted small"><i class="bi bi-incognito"></i> Responses are pseudonymized; results are only shown in aggregate.</p>
+  <div class="row g-3" id="surveyList"></div>
+</section>

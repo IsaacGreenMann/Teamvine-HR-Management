@@ -1,0 +1,151 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=teamvine-jwt-secret-key-2026-please-change-in-prod
+      - INTERNAL_SERVICE_TOKEN=teamvine-internal-token-2026
+      - CORE_HR_URL=http://core_hr:5001
+      - TALENT_URL=http://talent:5002
+      - ANALYTICS_URL=http://analytics:5003
+      - AI_URL=http://ai:5004
+      - REDIS_URL=redis://redis:6379/0
+      - ENCRYPTION_KEY=78YVDfReQCJV6JENBZiAz0dTXKEKgtRnHCznDGDDg1Y=
+      - SEED_DEMO_USERS=true
+    volumes:
+      - gateway_data:/app/gateway/data
+    depends_on:
+      redis:
+        condition: service_healthy
+      core_hr:
+        condition: service_healthy
+      talent:
+        condition: service_healthy
+      analytics:
+        condition: service_healthy
+      ai:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  core_hr:
+    build:
+      context: .
+      dockerfile: core_hr/Dockerfile
+    environment:
+      - INTERNAL_SERVICE_TOKEN=teamvine-internal-token-2026
+      - REDIS_URL=redis://redis:6379/0
+      - ENCRYPTION_KEY=78YVDfReQCJV6JENBZiAz0dTXKEKgtRnHCznDGDDg1Y=
+      - PORT=5001
+    volumes:
+      - core_hr_data:/app/core_hr/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  talent:
+    build:
+      context: .
+      dockerfile: talent/Dockerfile
+    environment:
+      - INTERNAL_SERVICE_TOKEN=teamvine-internal-token-2026
+      - REDIS_URL=redis://redis:6379/0
+      - CORE_HR_URL=http://core_hr:5001
+      - ENCRYPTION_KEY=78YVDfReQCJV6JENBZiAz0dTXKEKgtRnHCznDGDDg1Y=
+    volumes:
+      - talent_data:/app/talent/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5002/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  analytics:
+    build:
+      context: .
+      dockerfile: analytics/Dockerfile
+    environment:
+      - INTERNAL_SERVICE_TOKEN=teamvine-internal-token-2026
+      - REDIS_URL=redis://redis:6379/0
+      - PSEUDONYM_SECRET=teamvine-pseudonym-key-2026
+      - ENCRYPTION_KEY=78YVDfReQCJV6JENBZiAz0dTXKEKgtRnHCznDGDDg1Y=
+    volumes:
+      - analytics_data:/app/analytics/data
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5003/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  ai:
+    build:
+      context: .
+      dockerfile: ai/Dockerfile
+    environment:
+      - INTERNAL_SERVICE_TOKEN=teamvine-internal-token-2026
+      - REDIS_URL=redis://redis:6379/0
+      - CORE_HR_URL=http://core_hr:5001
+      - TALENT_URL=http://talent:5002
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - OLLAMA_MODEL=tinyllama
+      - ENCRYPTION_KEY=78YVDfReQCJV6JENBZiAz0dTXKEKgtRnHCznDGDDg1Y=
+      - PSEUDONYM_SECRET=teamvine-pseudonym-key-2026
+    volumes:
+      - ai_data:/app/ai/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5004/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  gateway_data:
+  core_hr_data:
+  talent_data:
+  analytics_data:
+  ai_data:

@@ -1,0 +1,51 @@
+<!-- ======================= Manager: team ======================= -->
+<section class="tv-section" data-section="team">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Team Overview</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="team"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3 mb-3">
+    <div class="col-sm-4"><div class="tv-kpi"><div class="tv-kpi-label">Direct reports</div><div class="tv-kpi-value" id="teamSize">–</div><i class="bi bi-people tv-kpi-icon"></i></div></div>
+    <div class="col-sm-4"><div class="tv-kpi"><div class="tv-kpi-label">Pending leave approvals</div><div class="tv-kpi-value" id="teamPending">–</div><i class="bi bi-hourglass-split tv-kpi-icon"></i></div></div>
+    <div class="col-sm-4"><div class="tv-kpi"><div class="tv-kpi-label">Avg. review rating</div><div class="tv-kpi-value" id="teamRating">–</div><i class="bi bi-star tv-kpi-icon"></i></div></div>
+  </div>
+  <div class="card"><div class="card-header">My team</div><div class="card-body p-0" id="teamTable"></div></div>
+</section>
+
+<section class="tv-section" data-section="approvals">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Approvals</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="approvals"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="card mb-3"><div class="card-header">Pending leave requests</div>
+    <div class="card-body p-0" id="approvalLeave"></div></div>
+  <div class="card"><div class="card-header">Workflows awaiting my decision</div>
+    <div class="card-body p-0" id="approvalWorkflows"></div></div>
+</section>
+
+<section class="tv-section" data-section="team-performance">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Team Performance</h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="team-performance"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="row g-3">
+    <div class="col-lg-4"><div class="card"><div class="card-header">New review</div>
+      <form class="card-body" id="reviewForm">
+        <div class="mb-2"><label class="form-label">Employee</label><select class="form-select" name="employee_id" required></select></div>
+        <div class="row g-2 mb-2">
+          <div class="col"><label class="form-label">Period</label><input class="form-control" name="review_period" placeholder="2026-H2" required></div>
+          <div class="col"><label class="form-label">Type</label>
+            <select class="form-select" name="type"><option value="manager">Manager</option><option value="peer">Peer</option><option value="360">360</option></select></div>
+        </div>
+        <div class="mb-2"><label class="form-label">Overall rating (1–5)</label><input class="form-range" type="range" min="1" max="5" step="1" name="overall_rating" value="4"
+              oninput="this.nextElementSibling.textContent=this.value"><span class="badge bg-primary">4</span></div>
+        <div class="mb-2"><label class="form-label">Strengths</label><textarea class="form-control" name="strengths" rows="2"></textarea></div>
+        <div class="mb-2"><label class="form-label">Areas for improvement</label><textarea class="form-control" name="areas_for_improvement" rows="2"></textarea></div>
+        <div class="mb-3"><label class="form-label">Status</label>
+          <select class="form-select" name="status"><option value="submitted">Submit</option><option value="draft">Save as draft</option></select></div>
+        <button class="btn btn-primary w-100" type="submit">Save review</button>
+      </form></div></div>
+    <div class="col-lg-8"><div class="card"><div class="card-header">Reviews</div>
+      <div class="card-body p-0" id="reviewTable"></div></div></div>
+  </div>
+</section>
+
+<section class="tv-section" data-section="team-attendance">
+  <div class="tv-section-header"><h2 class="h4 mb-0">Team Attendance <small class="text-muted fs-6">last 14 days</small></h2>
+    <button class="btn btn-sm btn-outline-secondary" data-reload="team-attendance"><i class="bi bi-arrow-clockwise"></i></button></div>
+  <div class="card"><div class="card-body p-0" id="attendanceTable"></div></div>
+</section>

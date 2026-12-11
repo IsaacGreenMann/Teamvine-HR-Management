@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Sign in · Teamvine HRM{% endblock %}
+{% block body_class %}tv-login-page{% endblock %}
+{% block auth_mode %}public{% endblock %}
+
+{% block shell %}
+<div class="tv-login-wrap">
+  <div class="tv-login-card card shadow">
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4">
+        <img class="tv-login-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Teamvine">
+        <p class="text-muted mb-0">Human Resources Management</p>
+      </div>
+
+      <div class="alert alert-danger d-none" id="loginError" role="alert"></div>
+      <div class="alert alert-warning d-none" id="loginLocked" role="alert">
+        <i class="bi bi-lock-fill"></i> <span></span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="username">Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input class="form-control" id="username" name="username" autocomplete="username" required autofocus>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="password">Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-key"></i></span>
+            <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+        </div>
+        <button class="btn btn-primary w-100 py-2" type="submit" id="loginBtn">
+          <span class="spinner-border spinner-border-sm d-none me-1" id="loginSpinner"></span>Sign in
+        </button>
+      </form>
+
+      <details class="mt-4 small text-muted">
+        <summary>Demo accounts</summary>
+        <table class="table table-sm mt-2 mb-0 tv-demo-accounts">
+          <tbody>
+            <tr><td><code>admin</code></td><td><code>admin123</code></td><td>admin</td></tr>
+            <tr><td><code>exec1</code></td><td><code>exec123</code></td><td>executive</td></tr>
+            <tr><td><code>hr_user</code></td><td><code>hr123</code></td><td>hr</td></tr>
+            <tr><td><code>manager1</code></td><td><code>mgr123</code></td><td>manager</td></tr>
+            <tr><td><code>employee1</code></td><td><code>emp123</code></td><td>employee</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </div>
+  <p class="text-center text-white-50 small mt-3">Accounts lock for 15 minutes after 5 failed attempts.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const form = document.getElementById("loginForm");
+  const errBox = document.getElementById("loginError");
+  const lockBox = document.getElementById("loginLocked");
+  const spinner = document.getElementById("loginSpinner");
+  const btn = document.getElementById("loginBtn");
+  const next = new URLSearchParams(location.search).get("next");
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    errBox.classList.add("d-none");
+    lockBox.classList.add("d-none");
+    const username = form.username.value.trim();
+    const password = form.password.value;
+    if (!username || !password) {
+      errBox.textContent = "Please enter your username and password.";
+      errBox.classList.remove("d-none");
+      return;
+    }
+    btn.disabled = true;
+    spinner.classList.remove("d-none");
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username, password}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        TV.setSession(data.token, data.user);
+        const safeNext = next && next.startsWith("/dashboard") ? next : null;
+        location.href = safeNext || data.user.dashboard || "/dashboard";
+        return;
+      }
+      if (res.status === 423) {
+        lockBox.querySelector("span").textContent = data.error;
+        lockBox.classList.remove("d-none");
+      } else if (res.status === 429) {
+        errBox.textContent = "Too many requests. Please wait a minute and try again.";
+        errBox.classList.remove("d-none");
+      } else {
+        errBox.textContent = data.error || "Login failed";
+        errBox.classList.remove("d-none");
+      }
+      form.password.value = "";
+      form.password.focus();
+    } catch (e) {
+      errBox.textContent = "Cannot reach the server. Please try again.";
+      errBox.classList.remove("d-none");
+    } finally {
+      btn.disabled = false;
+      spinner.classList.add("d-none");
+    }
+  });
+})();
+</script>
+{% endblock %}

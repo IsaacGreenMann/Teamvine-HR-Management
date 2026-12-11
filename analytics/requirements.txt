@@ -1,0 +1,10 @@
+flask
+flask-cors
+redis
+requests
+bcrypt
+PyJWT
+cryptography
+scikit-learn
+numpy
+pytest

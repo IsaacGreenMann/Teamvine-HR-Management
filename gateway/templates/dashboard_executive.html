@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Executive Dashboard · Teamvine{% endblock %}
+{% block default_section %}kpis{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>{% endblock %}
+{% block content %}
+{% include "partials/_executive.html" %}
+{% if user and user.role == 'admin' %}{% include "partials/_admin.html" %}{% endif %}
+{% include "partials/_hr.html" %}
+{% include "partials/_manager.html" %}
+{% include "partials/_employee.html" %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
